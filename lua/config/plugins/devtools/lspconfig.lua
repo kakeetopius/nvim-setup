@@ -36,9 +36,7 @@ return {
                 },
             })
 
-            lspconfig("ruby_lsp", {
-                root_markers = { "Gemfile", ".git", "Vagrantfile", "Rakefile" },
-            })
+            lspconfig("solargraph", {})
 
             lspconfig("html", {
                 filetypes = { "html", "htmltmpl" },

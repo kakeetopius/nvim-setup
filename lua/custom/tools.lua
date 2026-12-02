@@ -30,7 +30,7 @@ local lsps = {
     lsp.new("rust_analyzer", false), -- will be enabled by rustaceanvim
     lsp.new("docker_compose_language_service"),
     lsp.new("buf_ls"),
-    lsp.new("ruby_lsp"),
+    lsp.new("solargraph"), -- a ruby lsp
     lsp.new("fish_lsp"),
 }
 
@@ -63,7 +63,6 @@ M.formatters = {
     "gofumpt",
     "prettier",
     "stylua",
-    "rubocop",
 }
 
 -- names of all dev tools. To be used for installation purposes via MasonToolInstall
