@@ -166,6 +166,8 @@ local mappings = {
         "Get the current buffer filetype",
     },
     { "n", "<leader>uu", function() vim.cmd.Undotree() end, "Toggle Undo Tree UI." },
+    { "n", "<leader>nr", function() vim.cmd.restart() end, "Restart Neovim" },
+    { "n", "<leader>nc", function() vim.cmd.connect() end, "Connect to a remote neovim" },
 }
 --
 for _, map_def in ipairs(mappings) do
