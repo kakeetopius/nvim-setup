@@ -92,26 +92,18 @@ local mappings = {
 
     -- DEBUGGING (DAP)
     -- stylua:ignore
-    { "n", "<leader>dc", function() require("dap").continue() end, "Run/Continue" },
-    { "n", "<leader>dC", function() require("dap").run_to_cursor() end, "Run to Cursor" },
+    { "n", "<leader>dr", function() require("dap").continue() end, "Run/Continue to next breakpoint" },
+    { "n", "<leader>dc", function() require("dap").run_to_cursor() end, "Run to Cursor" },
     { "n", "<leader>do", function() require("dap").step_over() end, "Step Over" },
     { "n", "<leader>di", function() require("dap").step_into() end, "Step Into" },
     { "n", "<leader>dO", function() require("dap").step_out() end, "Step Out" },
-    { "n", "<leader>dj", function() require("dap").up() end, "Down" },
-    { "n", "<leader>dk", function() require("dap").down() end, "Up" },
+    { "n", "<leader>dj", function() require("dap").up() end, "Down the Call Stack" },
+    { "n", "<leader>dk", function() require("dap").down() end, "Up the Call Stack" },
     { "n", "<leader>db", function() require("dap").toggle_breakpoint() end, "Toggle Breakpoint" },
     { "n", "<leader>dB", function() require("dap").set_breakpoint() end, "Set Breakpoint" },
+    { "n", "<leader>dd", function() require("dap").clear_breakpoints() end, "Clear Breakpoints" },
     { "n", "<leader>dt", function() require("dap").terminate() end, "Terminate" },
-    {
-        "n",
-        "<leader>ds",
-        function()
-            local widgets = require("dap.ui.widgets")
-            widgets.centered_float(widgets.scopes)
-        end,
-        "Session / Scopes",
-    },
-    { "n", "<leader>dr", function() require("dap").repl.toggle() end, "Toggle REPL" },
+    { "n", "<leader>dR", function() require("dap").repl.toggle() end, "Toggle REPL" },
     { "n", "<Leader>dl", function() require("dap").run_last() end, "Run Last" },
     { { "n", "v" }, "<Leader>dh", function() require("dap.ui.widgets").hover() end, "Hover widgets" },
     { { "n", "v" }, "<Leader>dp", function() require("dap.ui.widgets").preview() end, "Preview widgets" },
@@ -122,7 +114,16 @@ local mappings = {
             local widgets = require("dap.ui.widgets")
             widgets.centered_float(widgets.frames)
         end,
-        "Debug window with centered float",
+        "Debug frames shown in floating window",
+    },
+    {
+        "n",
+        "<Leader>ds",
+        function()
+            local widgets = require("dap.ui.widgets")
+            widgets.centered_float(widgets.scopes)
+        end,
+        "Debug scopes shown in floating window",
     },
     { "n", "<leader>du", function() require("dapui").toggle({}) end, "Dap UI" },
     { { "n", "x" }, "<leader>de", function() require("dapui").eval() end, "Eval" },

@@ -56,6 +56,7 @@ M.daps = {
     "debugpy",
     "delve",
     "codelldb",
+    "rdbg",
 }
 
 M.formatters = {
