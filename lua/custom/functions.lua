@@ -1,4 +1,5 @@
 local augroup = vim.api.nvim_create_augroup("CustomAutocmds", { clear = true })
+local util = require("custom.util")
 
 -- Enable undo tree
 vim.cmd.packadd("nvim.undotree")
@@ -87,12 +88,56 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     end,
 })
 
+-- Enable virtual text for diagnostics
+vim.diagnostic.config({
+    virtual_text = true,
+})
+
 -- Highlight yanked text
 -- Command to get lsp info
 vim.api.nvim_create_user_command("LspInfo", function() vim.cmd.checkhealth("vim.lsp") end, {
     desc = "Show LSP Information",
 })
 
-vim.diagnostic.config({
-    virtual_text = true,
-})
+-- Script File execution
+vim.api.nvim_create_user_command("BufferRun", function(opts)
+    local cmds = {
+        ruby = { "ruby", "-" },
+        lua = { "nvim", "-l", "-" },
+        sh = { "bash", "-s" },
+        fish = { "fish", "-c", "source - $argv" },
+        python = util.python_cmd(),
+    }
+
+    local ft = vim.bo.filetype
+    local cmd = cmds[ft]
+
+    if not cmd then
+        vim.notify("No runner configured for filetype: " .. ft, vim.log.levels.WARN)
+        return
+    end
+
+    -- get code from the current buffer and join each line with \n
+    local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+    local code = table.concat(lines, "\n")
+
+    util.run_cmd(cmd, opts.fargs, code)
+end, { desc = "Run buffer.", nargs = "*" })
+
+-- Project Execution
+vim.api.nvim_create_user_command("RunProject", function(opts)
+    local cmds = {
+        go = { "go", "run", "./..." },
+        rust = { "cargo", "run", "--" },
+    }
+
+    local ft = vim.bo.filetype
+    local cmd = cmds[ft]
+
+    if not cmd then
+        vim.notify("No project runner configured for filetype: " .. ft, vim.log.levels.WARN)
+        return
+    end
+
+    util.run_cmd(cmd, opts.fargs)
+end, { desc = "Run the current project.", nargs = "*" })

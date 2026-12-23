@@ -181,12 +181,11 @@ return {
         { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
         { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
         { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
-        { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
-        { "<leader>sS", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols" },
+        { "<leader>sS", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
+        { "<leader>ss", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols" },
 
         -- Other
-        { "<leader>Z", function() Snacks.zen() end, desc = "Toggle Zen Mode" },
-        -- { "<leader>z", function() Snacks.zen.zoom() end, desc = "Toggle Zoom", },
+        { "<leader>z", function() Snacks.zen() end, desc = "Toggle Zen Mode" },
         { "<leader>.", function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
         { "<leader>S", function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
         { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },

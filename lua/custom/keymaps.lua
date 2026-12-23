@@ -169,6 +169,23 @@ local mappings = {
     { "n", "<leader>uu", function() vim.cmd.Undotree() end, "Toggle Undo Tree UI." },
     { "n", "<leader>nr", function() vim.cmd.restart() end, "Restart Neovim" },
     { "n", "<leader>nc", function() vim.cmd.connect() end, "Connect to a remote neovim" },
+    { "n", "<leader>rr", "<cmd>BufferRun<CR>", "Run current buffer." },
+    {
+        "n",
+        "<leader>ra",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input) vim.cmd("BufferRun " .. (input or "")) end)
+        end,
+        "Run current buffer with arguments.",
+    },
+    {
+        "n",
+        "<leader>rp",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input) vim.cmd("RunProject " .. (input or "")) end)
+        end,
+        "Run current project with arguments.",
+    },
 }
 --
 for _, map_def in ipairs(mappings) do
