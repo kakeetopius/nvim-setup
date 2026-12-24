@@ -1,5 +1,5 @@
 local augroup = vim.api.nvim_create_augroup("CustomAutocmds", { clear = true })
-local util = require("custom.util")
+local exec = require("custom.exec")
 
 -- Enable undo tree
 vim.cmd.packadd("nvim.undotree")
@@ -99,45 +99,72 @@ vim.api.nvim_create_user_command("LspInfo", function() vim.cmd.checkhealth("vim.
     desc = "Show LSP Information",
 })
 
--- Script File execution
+-- Executes a script in a buffer and displays output in a floating window
 vim.api.nvim_create_user_command("BufferRun", function(opts)
-    local cmds = {
-        ruby = { "ruby", "-" },
-        lua = { "nvim", "-l", "-" },
-        sh = { "bash", "-s" },
-        fish = { "fish", "-c", "source - $argv" },
-        python = util.python_cmd(),
-    }
-
     local ft = vim.bo.filetype
-    local cmd = cmds[ft]
+    local runner = exec.script_runners()[ft]
 
-    if not cmd then
+    if not runner then
         vim.notify("No runner configured for filetype: " .. ft, vim.log.levels.WARN)
         return
     end
 
     -- get code from the current buffer and join each line with \n
     local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-    local code = table.concat(lines, "\n")
+    runner.script = table.concat(lines, "\n")
 
-    util.run_cmd(cmd, opts.fargs, code)
+    runner.after = runner.after or {}
+    if opts.fargs ~= nil then vim.list_extend(runner.after, opts.fargs) end
+
+    exec.run_script(runner)
 end, { desc = "Run buffer.", nargs = "*" })
 
--- Project Execution
-vim.api.nvim_create_user_command("RunProject", function(opts)
-    local cmds = {
-        go = { "go", "run", "./..." },
-        rust = { "cargo", "run", "--" },
-    }
-
+-- Executes a script in a buffer in a terminal
+vim.api.nvim_create_user_command("BufferRunTerm", function(opts)
     local ft = vim.bo.filetype
-    local cmd = cmds[ft]
+    local runner = exec.script_runners()[ft]
+
+    if not runner then
+        vim.notify("No runner configured for filetype: " .. ft, vim.log.levels.WARN)
+        return
+    end
+
+    -- get code from the current buffer and join each line with \n
+    local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+    runner.script = table.concat(lines, "\n")
+
+    runner.after = runner.after or {}
+    if opts.fargs ~= nil then vim.list_extend(runner.after, opts.fargs) end
+
+    exec.run_script_term(runner)
+end, { desc = "Run buffer in a terminal", nargs = "*" })
+
+-- Runs a project and displays output in a floating window
+vim.api.nvim_create_user_command("RunProject", function(opts)
+    local ft = vim.bo.filetype
+    local cmd = exec.project_runners()[ft]
 
     if not cmd then
         vim.notify("No project runner configured for filetype: " .. ft, vim.log.levels.WARN)
         return
     end
 
-    util.run_cmd(cmd, opts.fargs)
+    if opts.fargs ~= nil then vim.list_extend(cmd, opts.fargs) end
+
+    exec.run_cmd(cmd)
 end, { desc = "Run the current project.", nargs = "*" })
+
+-- Runs a project in a terminal
+vim.api.nvim_create_user_command("RunProjectTerm", function(opts)
+    local ft = vim.bo.filetype
+    local cmd = exec.project_runners()[ft]
+
+    if not cmd then
+        vim.notify("No project runner configured for filetype: " .. ft, vim.log.levels.WARN)
+        return
+    end
+
+    if opts.fargs ~= nil then vim.list_extend(cmd, opts.fargs) end
+
+    exec.run_cmd_term(cmd)
+end, { desc = "Run the current project in a terminal", nargs = "*" })

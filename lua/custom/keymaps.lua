@@ -37,7 +37,7 @@ local mappings = {
     { "n", "<leader>rs", [[:!]], "Enter run mode (shell command)" },
     { "n", "<leader>vv", "<cmd>vsplit<CR>", "Vertically Split Screen" },
     { "n", "<leader>vh", "<cmd>split<CR>", "Horizontally Split Screen" },
-    { "n", "<leader>tt", "<cmd>terminal<CR>", "Toogle Terminal" },
+    { "n", "<leader>tn", "<cmd>terminal<CR>", "Open new terminal" },
     { { "n", "v" }, "<leader>nh", "<cmd>nohlsearch<CR>", "Remove highlight for search" },
     { "t", "<C-Space>", [[<C-\><C-n>]], "Go to normal mode from terminal mode" },
 
@@ -64,7 +64,6 @@ local mappings = {
     { "n", "<A-q>", "<Cmd>BufferPick<CR>", "Toggle buffer picker" },
 
     -- TAB MANAGEMENT
-    { "n", "<Leader>tn", ":tabnew<CR>", "Open a new tab" },
     { "n", "<Leader>tc", ":tabclose<CR>", "Close tab" },
 
     -- MARK MANAGEMENT
@@ -158,8 +157,85 @@ local mappings = {
     { "n", "<leader>qc", "<cmd>QuartoClosePreview<cr>", "Quarto Close Preview." },
     { "n", "<leader>qa", "<cmd>QuartoActivate<cr>", "Quarto Activate." },
 
-    -- OTHERS
-    { "n", "<leader>hh", ":Help<CR>", "Get Help for something and open help window in a vertical split" },
+    --- Script/Project Execution
+    {
+        "n",
+        "<leader>rr",
+        function()
+            local data = require("custom.data")
+            data.lastRunCmd = "BufferRun"
+            vim.cmd.BufferRun()
+        end,
+        "Run current buffer.",
+    },
+    {
+        "n",
+        "<leader>rp",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input)
+                local data = require("custom.data")
+                local cmd = "RunProject " .. (input or "")
+                data.lastRunCmd = cmd
+                vim.cmd(cmd)
+            end)
+        end,
+        "Run current project with arguments.",
+    },
+    {
+        "n",
+        "<leader>ra",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input)
+                local data = require("custom.data")
+                local cmd = "BufferRun " .. (input or "")
+                data.lastRunCmd = cmd
+                vim.cmd(cmd)
+            end)
+        end,
+        "Run current buffer with arguments.",
+    },
+    {
+        "n",
+        "<leader>rt",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input)
+                local data = require("custom.data")
+                local cmd = "BufferRunTerm " .. (input or "")
+                data.lastRunCmd = cmd
+                vim.cmd(cmd)
+            end)
+        end,
+        "Run current buffer in a terminal with arguments.",
+    },
+    {
+        "n",
+        "<leader>rT",
+        function()
+            vim.ui.input({ prompt = "Enter args: " }, function(input)
+                local data = require("custom.data")
+                local cmd = "RunProjectTerm " .. (input or "")
+                data.lastRunCmd = cmd
+                vim.cmd(cmd)
+            end)
+        end,
+        "Run current project in a terminal with arguments.",
+    },
+    {
+        "n",
+        "<leader>rl",
+        function()
+            local data = require("custom.data")
+
+            if data.lastRunCmd == nil then
+                vim.notify("No previous run command available", vim.log.levels.INFO)
+                return
+            end
+            vim.cmd(data.lastRunCmd)
+        end,
+        "Execute the previous run command",
+    },
+
+    -- OTHERS (MISC)
     {
         "n",
         "<leader>ft",
@@ -169,23 +245,6 @@ local mappings = {
     { "n", "<leader>uu", function() vim.cmd.Undotree() end, "Toggle Undo Tree UI." },
     { "n", "<leader>nr", function() vim.cmd.restart() end, "Restart Neovim" },
     { "n", "<leader>nc", function() vim.cmd.connect() end, "Connect to a remote neovim" },
-    { "n", "<leader>rr", "<cmd>BufferRun<CR>", "Run current buffer." },
-    {
-        "n",
-        "<leader>ra",
-        function()
-            vim.ui.input({ prompt = "Enter args: " }, function(input) vim.cmd("BufferRun " .. (input or "")) end)
-        end,
-        "Run current buffer with arguments.",
-    },
-    {
-        "n",
-        "<leader>rp",
-        function()
-            vim.ui.input({ prompt = "Enter args: " }, function(input) vim.cmd("RunProject " .. (input or "")) end)
-        end,
-        "Run current project with arguments.",
-    },
 }
 --
 for _, map_def in ipairs(mappings) do
