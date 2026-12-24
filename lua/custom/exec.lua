@@ -1,3 +1,4 @@
+-- Module to run/execute scripts or commands
 local M = {}
 
 ---@class ScriptRunner
@@ -83,13 +84,7 @@ M.run_script_term = function(runner)
 
     if runner.after ~= nil then vim.list_extend(cmd, runner.after) end
 
-    Snacks.terminal.open(cmd, {
-        auto_close = false,
-        win = {
-            title = "Terminal",
-            border = "rounded",
-        },
-    })
+    M.run_cmd_term(cmd)
 end
 
 --- @param cmd string[] Command to execute

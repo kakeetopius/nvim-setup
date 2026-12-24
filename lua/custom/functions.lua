@@ -61,6 +61,7 @@ vim.api.nvim_create_autocmd("BufRead", {
     end,
 })
 
+-- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     group = augroup,
     desc = "Highlight on Yank",
@@ -93,7 +94,6 @@ vim.diagnostic.config({
     virtual_text = true,
 })
 
--- Highlight yanked text
 -- Command to get lsp info
 vim.api.nvim_create_user_command("LspInfo", function() vim.cmd.checkhealth("vim.lsp") end, {
     desc = "Show LSP Information",

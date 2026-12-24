@@ -73,6 +73,10 @@ local mappings = {
         "<leader>dm",
         function()
             vim.ui.input({ prompt = "Enter mark: " }, function(input)
+                if input == "" then
+                    vim.notify("No mark provided", vim.log.levels.INFO)
+                    return
+                end
                 local bufno = vim.api.nvim_get_current_buf()
                 vim.api.nvim_buf_set_mark(bufno, input, 0, 0, {})
             end)
@@ -235,6 +239,37 @@ local mappings = {
         "Execute the previous run command",
     },
 
+    -- make / rake
+    {
+        "n",
+        "<leader>mm",
+        function()
+            vim.ui.input({ prompt = "Enter make target: " }, function(target)
+                local data = require("custom.data")
+                if target ~= "" then
+                    data.lastMakeTarget = target
+                    vim.cmd.make(target)
+                else
+                    vim.cmd.make()
+                end
+            end)
+        end,
+        "Run Make",
+    },
+
+    {
+        "n",
+        "<leader>mp",
+        function()
+            local target = require("custom.data").lastMakeTarget
+            if target == nil then
+                vim.cmd.make()
+            else
+                vim.cmd.make(target)
+            end
+        end,
+        "Run make with previous target",
+    },
     -- OTHERS (MISC)
     {
         "n",

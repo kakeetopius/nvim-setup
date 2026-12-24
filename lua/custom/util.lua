@@ -1,3 +1,4 @@
+-- Utility module
 local M = {}
 
 M.file_exists = function(path)

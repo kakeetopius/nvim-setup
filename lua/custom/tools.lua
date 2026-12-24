@@ -1,3 +1,4 @@
+-- Module for managing things like LSPs, DAPs, formatters.
 local M = {}
 
 ---@class lsp
