@@ -68,6 +68,11 @@ M.run_cmd = function(cmd, opts)
                     readonly = true,
                     modifiable = false,
                 },
+                wo = {
+                    wrap = true,
+                },
+                width = 0.8,
+                height = 0.8,
                 footer_keys = true,
             })
         end)

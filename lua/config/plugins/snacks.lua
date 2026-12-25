@@ -6,6 +6,7 @@ return {
     priority = 1000,
     lazy = false,
     ---@type snacks.Config
+    ---
     opts = {
         bigfile = { enabled = true },
         dashboard = {
@@ -90,8 +91,9 @@ return {
         indent = { enabled = true },
         input = { enabled = true },
         notifier = {
-            enabled = false,
-            timeout = 4000,
+            enabled = true,
+            timeout = 5000,
+            style = "fancy",
         },
 
         picker = {
@@ -113,16 +115,28 @@ return {
                 wo = { wrap = true }, -- Wrap notifications
             },
         },
-
+        lazygit = {
+            win = {
+                height = 0.95,
+                width = 0.95,
+                title = "Lazygit",
+            },
+        },
         scratch = {
             win = {
-                height = 0.9,
-                width = 0.7,
+                height = 0.8,
+                width = 0.8,
                 keys = {
                     ["Run Buffer"] = {
                         "r",
                         function() vim.cmd.BufferRun() end,
                         desc = "Run",
+                        mode = "n",
+                    },
+                    ["Run in Terminal"] = {
+                        "t",
+                        function() vim.cmd.BufferRunTerm() end,
+                        desc = "Run Term",
                         mode = "n",
                     },
                 },
@@ -134,6 +148,8 @@ return {
                 position = "float",
                 title = "Terminal",
                 border = "rounded",
+                height = 0.8,
+                width = 0.8,
             },
             enabled = true,
         },
@@ -205,8 +221,9 @@ return {
         { "<leader>ss", function() Snacks.picker.lsp_workspace_symbols() end, desc = "LSP Workspace Symbols" },
 
         -- Other
+        { "<leader>nn", function() Snacks.picker.notifications() end, desc = "Notification History" },
         { "<leader>z", function() Snacks.zen() end, desc = "Toggle Zen Mode" },
-        { "<leader>.", function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
+        { "<leader>bs", function() Snacks.scratch() end, desc = "Toggle Scratch Buffer" },
         { "<leader>S", function() Snacks.scratch.select() end, desc = "Select Scratch Buffer" },
         { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
         { "<leader>rf", function() Snacks.rename.rename_file() end, desc = "Rename File" },
@@ -242,7 +259,6 @@ return {
                 -- Setup some globals for debugging (lazy-loaded)
                 _G.dd = function(...) Snacks.debug.inspect(...) end
                 _G.bt = function() Snacks.debug.backtrace() end
-                vim.print = _G.dd -- Override print to use snacks for `:=` command
 
                 -- Create some toggle mappings
                 Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")

@@ -2,12 +2,11 @@
 return {
     {
         "folke/lazydev.nvim",
-        ft = "lua", -- only load on lua files
+        ft = "lua",
         opts = {
             library = {
-                -- See the configuration section for more details
-                -- Load luvit types when the `vim.uv` word is found
-                { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+                { path = "nvim-lspconfig", file = { "tools.lua" } }, -- load full lsp settings types when editing tools.lua
+                { path = "conform.nvim", file = { "tools.lua" } }, -- load conform types also when editing tools.lua
                 { path = "snacks.nvim", words = { "Snacks" } }, -- only loads the snacks.nvim plugin code when the global variable Snacks is found
             },
         },

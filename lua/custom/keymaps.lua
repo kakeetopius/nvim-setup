@@ -10,10 +10,6 @@ local mappings = {
     { "i", "<C-j>", "<Down>", "move down" },
     { "i", "<C-k>", "<Up>", "move up" },
 
-    -- QUICKFIXLIST
-    { "n", "]q", "<cmd>cnext<CR>", "go to next item in quickfix list" },
-    { "n", "[q", "<cmd>cprev<CR>", "go to previous item in quickfix list" },
-
     -- TMUX HOME / END FIX (Tmux sends some weird stuff when the Home key or End key is pressed. The following fixes it)
     { "n", "<Find>", "^", "" },
     { "n", "<Select>", "$", "" },
@@ -25,7 +21,6 @@ local mappings = {
     -- LSP
     { { "n", "v" }, "<leader>caa", vim.lsp.buf.code_action, "Show available code actions" },
     { "n", "<leader>rn", vim.lsp.buf.rename, "Smart rename variable" },
-    { "n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", "Show buffer diagnostics" },
     { "n", "K", vim.lsp.buf.hover, "Show documentation for what is under cursor" },
     { "n", "<leader>li", ":checkhealth vim.lsp<CR>", "Show LSP Information" },
 
@@ -34,9 +29,8 @@ local mappings = {
     { "n", "<M-f>", "<cmd>Neotree float <CR>", "Open NeoTree Float" },
 
     -- SPLITS / TERMINAL / RUN
-    { "n", "<leader>rs", [[:!]], "Enter run mode (shell command)" },
     { "n", "<leader>vv", "<cmd>vsplit<CR>", "Vertically Split Screen" },
-    { "n", "<leader>vh", "<cmd>split<CR>", "Horizontally Split Screen" },
+    { "n", "<leader>hh", "<cmd>split<CR>", "Horizontally Split Screen" },
     { "n", "<leader>tn", "<cmd>terminal<CR>", "Open new terminal" },
     { { "n", "v" }, "<leader>nh", "<cmd>nohlsearch<CR>", "Remove highlight for search" },
     { "t", "<C-Space>", [[<C-\><C-n>]], "Go to normal mode from terminal mode" },
@@ -46,7 +40,6 @@ local mappings = {
     { "n", "<A-k>", "<Cmd>BufferNext<CR>", "Go to Next Buffer" },
     { "n", "<A-<>", "<Cmd>BufferMovePrevious<CR>", "Move the Buffer to the left." },
     { "n", "<A->>", "<Cmd>BufferMoveNext<CR>", "Move the Buffer to the right" },
-
     { "n", "<M-1>", "<Cmd>BufferGoto 1<CR>", "Go to Buffer 1" },
     { "n", "<M-2>", "<Cmd>BufferGoto 2<CR>", "Go to Buffer 2" },
     { "n", "<M-3>", "<Cmd>BufferGoto 3<CR>", "Go to Buffer 3" },
@@ -55,16 +48,61 @@ local mappings = {
     { "n", "<M-6>", "<Cmd>BufferGoto 6<CR>", "Go to Buffer 6" },
     { "n", "<M-7>", "<Cmd>BufferGoto 7<CR>", "Go to Buffer 7" },
     { "n", "<M-8>", "<Cmd>BufferGoto 8<CR>", "Go to Buffer 8" },
-
     { "n", "<M-9>", "<Cmd>BufferGoto 9<CR>", "Go to Buffer 9" },
     { "n", "<M-0>", "<Cmd>BufferLast<CR>", "Go to last buffer." },
-
-    { "n", "<A-p>", "<Cmd>BufferPin<CR>", "Pin the current buffer" },
     { "n", "<A-c>", "<Cmd>BufferClose<CR>", "Close the current buffer" },
     { "n", "<A-q>", "<Cmd>BufferPick<CR>", "Toggle buffer picker" },
+    { "n", "<leader>bp", "<Cmd>BufferPin<CR>", "Pin the current buffer" },
+    { "n", "<A-p>", "<Cmd>BufferGotoPinned 1<CR>", "Toggle buffer picker" },
+    { "n", "<leader>bo", "<Cmd>BufferCloseAllButCurrent<CR>", "Close all buffers but the corrent" },
+
+    -- Window Management
+    { "n", "<leader>wl", "<C-w>L", "Move the window far right." },
+    { "n", "<leader>wh", "<C-w>H", "Move the window far left." },
+    { "n", "<leader>wj", "<C-w>J", "Move the window to bottom." },
+    { "n", "<leader>wk", "<C-w>K", "Move the window to top." },
+    { "n", "<leader>wc", "<C-w>q", "Close the current window" },
+    { "n", "<leader>wo", "<C-w>o", "Close all other windows" },
 
     -- TAB MANAGEMENT
     { "n", "<Leader>tc", ":tabclose<CR>", "Close tab" },
+
+    -- Session Management
+    { "n", "<leader>ar", "<cmd>AutoSession search<CR>", "Session search" },
+    { "n", "<leader>as", "<cmd>AutoSession save<CR>", "Save session" },
+    { "n", "<leader>aa", "<cmd>AutoSession toggle<CR>", "Toggle session autosave" },
+
+    -- Quickfix list (Trouble)
+    { "n", "<leader>ql", "<cmd>Trouble loclist toggle<cr>", "Location List (Trouble)" },
+    { "n", "<leader>qq", "<cmd>Trouble qflist toggle<cr>", "Quickfix List (Trouble)" },
+    { "n", "]q", "<cmd>cnext<CR>", "go to next item in quickfix list" },
+    { "n", "[q", "<cmd>cprev<CR>", "go to previous item in quickfix list" },
+
+    -- TODO COMMENTS
+    { "n", "]c", function() require("todo-comments").jump_next() end, "Next todo comment" },
+    { "n", "[c", function() require("todo-comments").jump_prev() end, "Previous todo comment" },
+
+    --GIT
+    { "n", "<leader>gU", "<cmd>Gitsigns blame<CR>", "Open Git blame window" },
+
+    --COPILOT
+    -- from copilot.lua
+    { "n", "<leader>ct", "<cmd>Copilot toggle<CR>", "Toggle Copilot suggestions" },
+    -- From CopilotChat.nvim
+    { { "n", "v" }, "<leader>cc", "<cmd>CopilotChatToggle<CR>", "Toggle Copilot chat window" },
+    { "n", "<leader>cr", "<cmd>CopilotChatReset<CR>", "Reset Copilot chat window" },
+    { { "n", "v" }, "<leader>cm", "<cmd>CopilotChatModels<CR>", "View or select available Copilot models" },
+    { { "n", "v" }, "<leader>cp", "<cmd>CopilotChatPrompts<CR>", "View or select available Copilot prompt templates" },
+    { { "n", "v" }, "<leader>cs", "<cmd>CopilotChatStop<CR>", "Stop current output" },
+
+    --- Quarto
+    { "n", "<leader>qp", "<cmd>QuartoPreview<cr>", "Quarto Preview." },
+    { "n", "<leader>qc", "<cmd>QuartoClosePreview<cr>", "Quarto Close Preview." },
+    { "n", "<leader>qa", "<cmd>QuartoActivate<cr>", "Quarto Activate." },
+
+    -- Flash
+    { { "n", "x", "o" }, "<m-s>", function() require("flash").jump() end, desc = "Flash" },
+    { { "n", "x", "o" }, "S", function() require("flash").treesitter() end, desc = "Flash Treesitter" },
 
     -- MARK MANAGEMENT
     { "n", "<leader>dM", ":delmarks a-z<CR>", "Clear local marks" },
@@ -84,13 +122,19 @@ local mappings = {
         "Delete a mark.",
     },
 
-    -- NOTIFY
-    { "n", "<leader>nn", "<cmd>Telescope notify<CR>", "View notification History" },
     {
         "n",
         "<leader>nd",
-        function() require("notify").dismiss({ silent = true, pending = true }) end,
+        function() require("snacks").notifier.hide() end,
         "Dismiss notifications",
+    },
+
+    -- Formatting
+    {
+        { "n", "v" },
+        "<leader>fp",
+        function() require("conform").format(require("custom.tools").format_opts) end,
+        "Format file or range (in visual mode)",
     },
 
     -- DEBUGGING (DAP)
@@ -130,36 +174,6 @@ local mappings = {
     },
     { "n", "<leader>du", function() require("dapui").toggle({}) end, "Dap UI" },
     { { "n", "x" }, "<leader>de", function() require("dapui").eval() end, "Eval" },
-
-    -- TODO COMMENTS
-    { "n", "]c", function() require("todo-comments").jump_next() end, "Next todo comment" },
-    { "n", "[c", function() require("todo-comments").jump_prev() end, "Previous todo comment" },
-
-    --GIT
-    { "n", "<leader>gU", "<cmd>Gitsigns blame<CR>", "Open Git blame window" },
-
-    --COPILOT
-    -- from copilot.lua
-    { "n", "<leader>ct", "<cmd>Copilot toggle<CR>", "Toggle Copilot suggestions" },
-    -- From CopilotChat.nvim
-    { { "n", "v" }, "<leader>cc", "<cmd>CopilotChatToggle<CR>", "Toggle Copilot chat window" },
-    { "n", "<leader>cr", "<cmd>CopilotChatReset<CR>", "Reset Copilot chat window" },
-    { { "n", "v" }, "<leader>cm", "<cmd>CopilotChatModels<CR>", "View or select available Copilot models" },
-    { { "n", "v" }, "<leader>cp", "<cmd>CopilotChatPrompts<CR>", "View or select available Copilot prompt templates" },
-    { { "n", "v" }, "<leader>cs", "<cmd>CopilotChatStop<CR>", "Stop current output" },
-
-    -- Window Management
-    { "n", "<leader>wl", "<C-w>L", "Move the window far right." },
-    { "n", "<leader>wh", "<C-w>H", "Move the window far left." },
-    { "n", "<leader>wj", "<C-w>J", "Move the window to bottom." },
-    { "n", "<leader>wk", "<C-w>K", "Move the window to top." },
-    { "n", "<leader>wc", "<C-w>q", "Close the current window" },
-    { "n", "<leader>wo", "<C-w>o", "Close all other windows" },
-
-    --- Quarto
-    { "n", "<leader>qp", "<cmd>QuartoPreview<cr>", "Quarto Preview." },
-    { "n", "<leader>qc", "<cmd>QuartoClosePreview<cr>", "Quarto Close Preview." },
-    { "n", "<leader>qa", "<cmd>QuartoActivate<cr>", "Quarto Activate." },
 
     --- Script/Project Execution
     {
@@ -213,7 +227,7 @@ local mappings = {
     },
     {
         "n",
-        "<leader>rT",
+        "<leader>rP",
         function()
             vim.ui.input({ prompt = "Enter args: " }, function(input)
                 local data = require("custom.data")
@@ -256,7 +270,6 @@ local mappings = {
         end,
         "Run Make",
     },
-
     {
         "n",
         "<leader>mp",
@@ -270,6 +283,7 @@ local mappings = {
         end,
         "Run make with previous target",
     },
+
     -- OTHERS (MISC)
     {
         "n",
@@ -280,6 +294,7 @@ local mappings = {
     { "n", "<leader>uu", function() vim.cmd.Undotree() end, "Toggle Undo Tree UI." },
     { "n", "<leader>nr", function() vim.cmd.restart() end, "Restart Neovim" },
     { "n", "<leader>nc", function() vim.cmd.connect() end, "Connect to a remote neovim" },
+    { "n", "<leader>o", "<cmd>Outline<CR>", "Toggle Outline" },
 }
 --
 for _, map_def in ipairs(mappings) do

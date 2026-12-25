@@ -9,6 +9,7 @@ return {
             window = {
                 layout = "float",
                 width = 0.7,
+                height = 0.7,
             },
         },
     },

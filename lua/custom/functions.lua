@@ -33,11 +33,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     callback = function()
         local conform = require("conform")
         -- Shared formatting options
-        local format_opts = {
-            lsp_fallback = true,
-            async = false,
-            timeout_ms = 2000,
-        }
+        local format_opts = require("custom.tools").format_opts
         conform.format(format_opts)
     end,
 })
@@ -79,12 +75,12 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function(args) pcall(vim.treesitter.start, args.buf) end,
 })
 
--- Open help in a vertical split when using the :help command
+-- Open help in a vertical split on the right.
 vim.api.nvim_create_autocmd("BufWinEnter", {
     group = augroup,
-    callback = function(args)
-        if vim.bo[args.buf].filetype ~= "help" then return end
-
+    callback = function()
+        if vim.bo.filetype ~= "help" then return end
+        vim.bo.buflisted = true -- enables barbar.nvim to list the help buffer in its "tabs"
         vim.cmd.wincmd("L")
     end,
 })

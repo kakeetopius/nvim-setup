@@ -4,7 +4,6 @@ return {
     {
         "mrcjkb/rustaceanvim",
         ft = { "rust" },
-        -- lazy = false, -- This plugin is already lazy
     },
     --go
     {

@@ -4,21 +4,9 @@
 return {
     {
         "folke/which-key.nvim",
-
         event = "VeryLazy",
-
-	opts = {
-	    preset = "modern", -- options are helix, modern, classic
-	},
-
-        keys = {
-            {
-                "<leader>?",
-                function()
-                    require("which-key").show({ global = false })
-                end,
-                desc = "buffer local keymaps (which-key)",
-            },
+        opts = {
+            preset = "modern", -- options are helix, modern, classic
         },
     },
 }
